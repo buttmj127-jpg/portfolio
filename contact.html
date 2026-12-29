@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Sara for mathematics tutoring, statistics tutoring, graphic design, web development, or Shopify services.">
+  <title>Contact Sara | Start a Conversation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-header><nav class="navbar container" aria-label="Main navigation"><a class="brand" href="index.html" aria-label="Sara home">Sara<span>.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open menu"><span></span><span></span><span></span></button><div class="nav-menu" id="primary-menu"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="projects.html">Projects</a><a class="nav-link" href="services.html">Services</a><a class="nav-link active" href="contact.html">Contact</a></div></nav></header>
+  <main id="main-content">
+    <section class="page-hero section"><div class="container page-hero-content reveal"><p class="eyebrow"><span></span> Contact</p><h1>Let's start a<br><span>conversation.</span></h1><p>Share what you need — a tutoring goal, a design project, a website, or a Shopify store — and I'll respond through WhatsApp.</p></div></section>
+    <section class="section contact-section"><div class="container contact-grid">
+      <aside class="contact-info reveal">
+        <p class="eyebrow"><span></span> Get in touch</p>
+        <h2>How can I help?</h2>
+        <p>Choose WhatsApp for a quick conversation or complete the form. Your details will be placed into a ready-to-send WhatsApp message for you to review.</p>
+        <a class="whatsapp-button" href="https://wa.me/923227233999" target="_blank" rel="noopener"><span>◉</span><div><small>Message on WhatsApp</small><strong>+92 322 7233999</strong></div><b aria-hidden="true">→</b></a>
+        <div class="contact-details"><div><span>Response</span><p>Usually within one business day</p></div><div><span>Services</span><p>Tutoring · Design · Web · Shopify</p></div></div>
+        <div class="social-links"><p>Social profiles</p><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">ig</a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">f</a></div>
+      </aside>
+      <div class="form-card reveal" data-delay="120">
+        <h2>Send a project inquiry</h2>
+        <p>Complete all fields to prepare your WhatsApp message.</p>
+        <form id="contact-form" novalidate>
+          <div class="form-group"><label for="full-name">Full Name <span>*</span></label><input id="full-name" name="fullName" type="text" autocomplete="name" required minlength="2" placeholder="Your full name"><small class="error-message" id="full-name-error"></small></div>
+          <div class="form-group"><label for="phone">Phone Number <span>*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9+() -]{7,20}" placeholder="+92 300 1234567"><small class="error-message" id="phone-error"></small></div>
+          <div class="form-group"><label for="address">Complete Address <span>*</span></label><input id="address" name="address" type="text" autocomplete="street-address" required minlength="5" placeholder="House, street, city, and country"><small class="error-message" id="address-error"></small></div>
+          <div class="form-group"><label for="message">Your Message / What do you think about my services? <span>*</span></label><textarea id="message" name="message" rows="5" required minlength="10" placeholder="Tell me about your goal or the service you need..."></textarea><small class="error-message" id="message-error"></small></div>
+          <button class="button button-primary submit-button" type="submit">Submit & Open WhatsApp <span aria-hidden="true">→</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid"><div><a class="brand" href="index.html">Sara<span>.</span></a><p>Educator, designer, and web developer creating thoughtful digital experiences.</p></div><div><h3>Explore</h3><a href="about.html">About</a><a href="projects.html">Projects</a><a href="services.html">Services</a></div><div><h3>Connect</h3><a href="contact.html">Contact</a><a href="https://wa.me/923227233999" target="_blank" rel="noopener">WhatsApp</a></div></div><div class="container footer-bottom"><p>© <span data-year></span> Sara. All rights reserved.</p><a href="#main-content">Back to top ↑</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
