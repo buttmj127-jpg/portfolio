@@ -127,4 +127,69 @@ document.addEventListener("DOMContentLoaded", () => {
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     });
   }
+
+  const installButton = document.querySelector("#pwa-install-button");
+  const updateButton = document.querySelector("#pwa-update-button");
+  let deferredPrompt;
+  let waitingWorker;
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isIosSafari = isIos && /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
+  if (isIosSafari && installButton) installButton.hidden = false;
+
+  const showUpdateButton = (worker) => {
+    waitingWorker = worker;
+    if (updateButton) updateButton.hidden = false;
+  };
+
+  const trackRegistration = (registration) => {
+    if (registration.waiting) showUpdateButton(registration.waiting);
+    registration.addEventListener("updatefound", () => {
+      const installing = registration.installing;
+      installing?.addEventListener("statechange", () => {
+        if (installing.state === "installed" && navigator.serviceWorker.controller) {
+          showUpdateButton(installing);
+        }
+      });
+    });
+  };
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").then(trackRegistration).catch(() => {
+      console.error("PWA service worker registration failed.");
+    });
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      window.location.reload();
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    if (installButton) installButton.hidden = false;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    if (installButton) installButton.hidden = true;
+  });
+
+  installButton?.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installButton.hidden = true;
+      return;
+    }
+    if (isIosSafari) {
+      window.alert('To install Sara, tap Share, then "Add to Home Screen".');
+    } else {
+      window.alert('To install Sara, use the browser menu and choose "Install app" or "Add to Home Screen".');
+    }
+  });
+
+  updateButton?.addEventListener("click", () => {
+    waitingWorker?.postMessage({ type: "SKIP_WAITING" });
+  });
 });
